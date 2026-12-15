@@ -1,0 +1,28 @@
+HOW TO START (Windows)
+======================
+
+1. Install Python 3.10 or newer: https://www.python.org/downloads/
+   On the first installer screen, TICK "Add python.exe to PATH".
+
+2. Extract this zip: right-click the zip > "Extract All...".
+   Don't run anything from inside the zip.
+
+3. Open the extracted "hr-automation" folder and double-click run_windows.bat.
+
+   If you see "Windows protected your PC", click "More info" and then "Run anyway".
+   This appears because the file was downloaded from the internet.
+
+4. The first run takes 1-3 minutes and needs internet. After that, your browser
+   opens http://127.0.0.1:5050. If it doesn't, type that address into Chrome or Edge.
+
+5. Keep the black window open while you use the app. Close it to stop the app.
+
+Optional: install LibreOffice (https://www.libreoffice.org) to get PDFs.
+Without it, you still get the Word file.
+
+UPDATING TO A NEW VERSION
+-------------------------
+Just extract the new zip and double-click run_windows.bat.
+First time: link the email account in Settings -> Email (Gmail / Google Workspace App Password). Your logins, settings,
+email link and documents are kept automatically (they are stored in
+%LOCALAPPDATA%\FynoHR\data, not in the app folder). Nothing needs to be set up again.

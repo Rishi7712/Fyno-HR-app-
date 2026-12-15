@@ -1,0 +1,12 @@
+# Never commit employee data, logins, keys or local environments
+instance/
+data/
+.venv/
+__pycache__/
+*.pyc
+app-log.txt
+*.sqlite3
+secret.key
+flask.key
+.DS_Store
+Thumbs.db

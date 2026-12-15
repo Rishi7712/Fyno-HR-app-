@@ -1,0 +1,28 @@
+# Fyno HR app on a company server.  Start:  docker compose up -d --build
+services:
+  fyno-hr:
+    build: .
+    container_name: fyno-hr
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5050:5050"      # only reachable through the HTTPS proxy below (or change to "5050:5050")
+    volumes:
+      - ./data:/data               # logins, settings, documents, encryption key. BACK THIS UP.
+    environment:
+      TRUST_PROXY: "1"             # behind HTTPS reverse proxy
+      SECURE_COOKIES: "1"          # set to "0" if you open it over plain http://
+      PUBLIC_URL: "https://hr.fyno.io"
+
+  # Optional: automatic HTTPS with Caddy. Point a DNS name (e.g. hr.fyno.io) to this server,
+  # put it in deploy/Caddyfile, and remove this block if you already have nginx/IIS/a load balancer.
+  caddy:
+    image: caddy:2.8
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [fyno-hr]
+
+volumes:
+  caddy_data:
